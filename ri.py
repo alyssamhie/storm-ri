@@ -26,13 +26,16 @@ COLUMNS = ["SID", "SEASON", "BASIN", "NAME", "ISO_TIME", "LAT", "LON",
            "USA_WIND", "TRACK_TYPE", "DIST2LAND"]
 
 
-def load(path=DATA):
+def load(path=DATA, track_types=("main",)):
     """Read IBTrACS into one tidy row per storm per 6 hours.
 
     Gotchas this handles:
     - Row 2 of the file holds units, not data.
     - Missing values are a single space, not empty.
     - "NA" is the North Atlantic basin code, not a missing value.
+    - Recent storms are "PROVISIONAL" until agencies finalise them (often
+      a year later). History uses finalised "main" tracks only; pass
+      track_types to include provisional ones (active.py does).
     - Points between the 00/06/12/18 UTC fixes are interpolated: drop them.
     - We use USA_WIND (1-minute sustained, JTWC/NHC) because WMO_WIND
       mixes 1-minute and 10-minute averages depending on the agency.
@@ -47,7 +50,7 @@ def load(path=DATA):
         parse_dates=["ISO_TIME"],
         low_memory=False,
     )
-    df = df[df["TRACK_TYPE"] == "main"]
+    df = df[df["TRACK_TYPE"].isin(track_types)]
     df = df[df["ISO_TIME"].dt.hour.isin([0, 6, 12, 18])
             & (df["ISO_TIME"].dt.minute == 0)]
     df = df.dropna(subset=["USA_WIND"])

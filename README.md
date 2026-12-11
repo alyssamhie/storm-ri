@@ -21,7 +21,10 @@ mkdir -p data && curl -L -C - -o data/ibtracs.since1980.csv \
 ```bash
 .venv/bin/python ri.py       # top 10 fastest 24-hour jumps
 .venv/bin/python charts.py   # writes charts/*.png
+.venv/bin/python active.py   # storms active right now: is any rapidly intensifying?
 ```
+
+`active.py` looks at the **past** 24 hours (what an alert can actually use) and labels each active storm `RAPIDLY INTENSIFYING` (+30 kt), `WATCH` (+20 kt) or `steady`. IBTrACS's active file lags real time by days, so the script prints the data age. For real warnings, use the agencies' own feeds (NHC, JTWC, PAGASA, JMA).
 
 | Chart | Shows |
 |---|---|
@@ -33,6 +36,7 @@ mkdir -p data && curl -L -C - -o data/ibtracs.since1980.csv \
 
 - Source: [NOAA IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive)
 - Uses `USA_WIND` (1-minute sustained, from JTWC and NHC) for every basin. `WMO_WIND` mixes 1-minute and 10-minute averages, so the same storm gets different numbers depending on the agency.
+- History uses finalised (`main`) tracks only; storms from the last year or so are still `PROVISIONAL` and are left out of the charts.
 - Only 00/06/12/18 UTC fixes are used. IBTrACS fills in points between them by interpolation.
 - The 24-hour change is computed by matching each fix with the fix exactly 24 hours later, so gaps in a track can't create false RI.
 - Decade trends: satellite and analysis methods improved over time, so older records may undercount RI.
