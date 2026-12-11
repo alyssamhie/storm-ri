@@ -24,8 +24,11 @@ mkdir -p data && curl -L -C - -o data/ibtracs.since1980.csv \
 .venv/bin/python ri.py       # top 10 fastest 24-hour jumps
 .venv/bin/python charts.py   # writes charts/*.png
 .venv/bin/python active.py   # storms active right now: is any rapidly intensifying?
-.venv/bin/python site.py     # rebuilds the website data (docs/data.js)
+.venv/bin/python site.py     # rebuilds the website data (docs/data.js + docs/live.js)
+.venv/bin/python live.py     # refreshes only the live storms (docs/live.js)
 ```
+
+A GitHub Action (`.github/workflows/live.yml`) runs `live.py` every 6 hours, so the website's active-storm table stays current. Atlantic and Eastern Pacific storms come from the National Hurricane Center's track files (hours old); every other ocean comes from IBTrACS (days old).
 
 `active.py` looks at the **past** 24 hours (what an alert can actually use) and labels each active storm `RAPIDLY INTENSIFYING` (+30 kt), `WATCH` (+20 kt) or `steady`. IBTrACS's active file lags real time by days, so the script prints the data age. For real warnings, use the agencies' own feeds (NHC, JTWC, PAGASA, JMA).
 

@@ -113,7 +113,7 @@
   </section>
 
   <section>
-    <h2>Active storms right now</h2>
+    <h2>Active storms (detection, not prediction)</h2>
     <p class="sub" id="liveSub"></p>
     <div class="note" id="liveNote"></div>
     <table id="live"></table>
@@ -127,6 +127,7 @@
 </main>
 
 <script src="data.js"></script>
+<script src="live.js"></script>
 <script>
 (() => {
   const D = window.STORM_DATA;
@@ -145,11 +146,15 @@
   // ---- tiles
   const patricia = D.top[0];
   const otisWatch = D.otis.find(r => r.status === "WATCH");
-  const liveAgeDays = Math.floor((Date.now() - Date.parse(D.live.newest.replace(" UTC", "Z").replace(" ", "T"))) / 864e5);
+  const L = window.STORM_LIVE || { storms: [], errors: ["live.js missing"], checked: "never" };
+  const ts = t => Date.parse(t.replace(" UTC", "Z").replace(" ", "T"));
+  const newestLive = L.storms.length ? Math.max(...L.storms.map(r => ts(r.time))) : null;
+  const liveAgeH = newestLive ? Math.floor((ts(L.checked) - newestLive) / 36e5) : null;
+  const ageText = h => h == null ? "–" : h >= 48 ? Math.floor(h / 24) + " days" : h + " h";
   [[fmt(D.totals.storms), `storms analysed, ${D.totals.first}–${D.totals.last}`],
    [`+${patricia.jump} kt`, `in 24 hours: ${patricia.name} (${patricia.season}), the record`],
    ["~24 h", `before Otis's landfall, a simple pandas rule says WATCH (${otisWatch.time})`],
-   [`${liveAgeDays} days`, "how old the newest 'live' public data was at build time"]
+   [ageText(liveAgeH), "how old the freshest public storm data was at the last check"]
   ].forEach(([v, t]) => { const d = h("div", null, "tile"); d.append(h("b", v), h("span", t)); document.getElementById("tiles").append(d); });
 
   // ---- tooltip helper
@@ -307,9 +312,12 @@
   })();
 
   // ---- live
-  document.getElementById("liveSub").textContent = `From IBTrACS's active-storm file, looking back 24 hours. Newest data point: ${D.live.newest}.`;
-  document.getElementById("liveNote").textContent = `This public file was ${liveAgeDays} days behind when this page was built (${D.built}). An alert built on it would be days late. For real warnings, use NHC, JTWC, PAGASA or JMA.`;
-  table("live", [["Storm", r => r.name], ["Basin", r => r.basin], ["Wind", r => r.wind + " kt", 1], ["Past 24 h", r => signed(r.past24), 1], ["Alert", r => badge(r.status)]], D.live.storms);
+  document.getElementById("liveSub").textContent = `Checked automatically every 6 hours. Last check: ${L.checked}. Each row looks back 24 hours from that storm's newest data point.`;
+  const note = document.getElementById("liveNote");
+  if (!L.storms.length) note.textContent = "No active tropical cyclones in the public feeds at the last check.";
+  else note.textContent = `Atlantic and Eastern Pacific storms come from the US National Hurricane Center (hours old). Every other ocean, including the Western Pacific, comes from NOAA's IBTrACS file, which runs days behind. An alert is only as fresh as its data: for real warnings use NHC, JTWC, PAGASA or JMA.`;
+  if (L.errors.length) note.textContent += " Feed problems at last check: " + L.errors.join("; ");
+  table("live", [["Storm", r => r.name], ["Basin", r => r.basin], ["Data time", r => r.time], ["Wind", r => r.wind + " kt", 1], ["Past 24 h", r => signed(r.past24), 1], ["Alert", r => badge(r.status)], ["Source", r => r.source]], L.storms);
   document.getElementById("built").textContent = `Built ${D.built}.`;
 })();
 </script>

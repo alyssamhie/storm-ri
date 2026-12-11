@@ -1,5 +1,5 @@
 window.STORM_DATA = {
- "built": "2026-12-11 02:18 UTC",
+ "built": "2026-12-11 03:08 UTC",
  "totals": {
   "storms": 4363,
   "fixes": 127637,
@@ -499,24 +499,5 @@ window.STORM_DATA = {
    "past24": 90,
    "status": "RAPIDLY INTENSIFYING"
   }
- ],
- "live": {
-  "newest": "2026-12-06 00:00 UTC",
-  "storms": [
-   {
-    "name": "BERTRAND",
-    "basin": "South Indian",
-    "wind": 89,
-    "past24": 9,
-    "status": "steady"
-   },
-   {
-    "name": "XAVIER",
-    "basin": "South Pacific",
-    "wind": 25,
-    "past24": -14,
-    "status": "steady"
-   }
-  ]
- }
+ ]
 };

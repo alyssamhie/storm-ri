@@ -1,4 +1,4 @@
-"""Build the project website's data file: docs/data.js.
+"""Build the project website's data files: docs/data.js (history) and docs/live.js.
 
 Run after charts.py / active.py:  .venv/bin/python site.py
 The page (docs/index.html) reads window.STORM_DATA, so it also works
@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import active
+import live
 from ri import BASINS, add_24h_change, find_storm, load, storm_summary
 
 DOCS = Path(__file__).parent / "docs"
@@ -52,22 +53,6 @@ def otis_replay(tracks):
     return rows
 
 
-def live():
-    try:
-        active.download()
-    except OSError:
-        pass
-    df = load(active.FILE, track_types=("main", "PROVISIONAL", "US-PROVISIONAL"))
-    st = active.latest_status(df)
-    newest = st["ISO_TIME"].max()
-    return {
-        "newest": f"{newest:%Y-%m-%d %H:%M} UTC",
-        "storms": [{"name": r.NAME, "basin": BASINS.get(r.BASIN, r.BASIN), "wind": int(r.USA_WIND),
-                    "past24": None if r.PAST_24H != r.PAST_24H else int(r.PAST_24H), "status": r.STATUS}
-                   for r in st.itertuples()],
-    }
-
-
 if __name__ == "__main__":
     tracks = add_24h_change(load())
     storms = storm_summary(tracks)
@@ -82,9 +67,9 @@ if __name__ == "__main__":
         "top": [{"name": r.NAME.title(), "season": int(r.SEASON), "basin": BASINS.get(r.BASIN, r.BASIN),
                  "jump": int(r.MAX_24H), "peak": int(r.PEAK_WIND)} for r in top.itertuples()],
         "otis": otis_replay(tracks),
-        "live": live(),
     }
     DOCS.mkdir(exist_ok=True)
     shutil.copy(Path(__file__).parent / "charts" / "2_ri_map.png", DOCS / "ri_map.png")
     (DOCS / "data.js").write_text("window.STORM_DATA = " + json.dumps(data, indent=1) + ";\n")
     print(f"Wrote {DOCS / 'data.js'}")
+    live.main()
