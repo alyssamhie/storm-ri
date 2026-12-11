@@ -1,5 +1,7 @@
 # storm-ri
 
+**Website:** https://alyssamhie.github.io/storm-ri/
+
 Find **rapid intensification** (RI) in every tropical cyclone since 1980, in plain pandas.
 
 RI = max sustained wind rises **30+ knots within 24 hours** (US National Hurricane Center definition).
@@ -22,6 +24,7 @@ mkdir -p data && curl -L -C - -o data/ibtracs.since1980.csv \
 .venv/bin/python ri.py       # top 10 fastest 24-hour jumps
 .venv/bin/python charts.py   # writes charts/*.png
 .venv/bin/python active.py   # storms active right now: is any rapidly intensifying?
+.venv/bin/python site.py     # rebuilds the website data (docs/data.js)
 ```
 
 `active.py` looks at the **past** 24 hours (what an alert can actually use) and labels each active storm `RAPIDLY INTENSIFYING` (+30 kt), `WATCH` (+20 kt) or `steady`. IBTrACS's active file lags real time by days, so the script prints the data age. For real warnings, use the agencies' own feeds (NHC, JTWC, PAGASA, JMA).
