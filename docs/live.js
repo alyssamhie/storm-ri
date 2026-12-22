@@ -1,5 +1,5 @@
 window.STORM_LIVE = {
- "checked": "2026-12-21 15:15 UTC",
+ "checked": "2026-12-22 00:33 UTC",
  "storms": [
   {
    "name": "Yani",
