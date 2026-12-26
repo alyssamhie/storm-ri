@@ -1,21 +1,12 @@
 window.STORM_LIVE = {
- "checked": "2026-12-25 22:53 UTC",
+ "checked": "2026-12-26 05:51 UTC",
  "storms": [
   {
-   "name": "Bertrand",
-   "basin": "South Indian",
-   "time": "2026-12-16 18:00 UTC",
-   "wind": 35,
-   "past24": -29,
-   "status": "steady",
-   "source": "IBTrACS (days old)"
-  },
-  {
-   "name": "Yani",
+   "name": "Zita",
    "basin": "South Pacific",
-   "time": "2026-12-16 18:00 UTC",
-   "wind": 35,
-   "past24": -29,
+   "time": "2026-12-24 00:00 UTC",
+   "wind": 60,
+   "past24": 6,
    "status": "steady",
    "source": "IBTrACS (days old)"
   },
