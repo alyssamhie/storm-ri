@@ -1,12 +1,12 @@
 window.STORM_LIVE = {
- "checked": "2026-12-28 06:27 UTC",
+ "checked": "2026-12-28 22:26 UTC",
  "storms": [
   {
    "name": "Zita",
    "basin": "South Pacific",
-   "time": "2026-12-24 00:00 UTC",
-   "wind": 60,
-   "past24": 6,
+   "time": "2026-12-25 12:00 UTC",
+   "wind": 29,
+   "past24": -16,
    "status": "steady",
    "source": "IBTrACS (days old)"
   },
