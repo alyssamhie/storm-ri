@@ -1,5 +1,5 @@
 window.STORM_LIVE = {
- "checked": "2026-12-29 19:56 UTC",
+ "checked": "2026-12-30 06:22 UTC",
  "storms": [
   {
    "name": "Zita",
@@ -8,15 +8,6 @@ window.STORM_LIVE = {
    "wind": 29,
    "past24": -16,
    "status": "steady",
-   "source": "IBTrACS (days old)"
-  },
-  {
-   "name": "Yani",
-   "basin": "South Pacific",
-   "time": "2026-12-20 12:00 UTC",
-   "wind": 25,
-   "past24": null,
-   "status": "too new to tell",
    "source": "IBTrACS (days old)"
   }
  ],
